@@ -1,27 +1,44 @@
 export default function ProductCard({ p, onAdd }) {
   return (
-    <div className="bg-white border rounded-lg shadow-md overflow-hidden flex flex-col justify-between">
-      {/* 🖼 Product Image + Info */}
-      <div className="p-4 text-center">
-        <img
-          src={p.image}
-          alt={p.title}
-          className="h-40 mx-auto object-contain mb-3"
-        />
-        <h2 className="text-md font-semibold">{p.title}</h2>
-        <p className="text-gray-500 text-sm mb-2">{p.category}</p>
-        <p className="text-blue-600 font-semibold">${p.price}</p>
-      </div>
+    <div style={{
+      width: "250px",
+      background: "white",
+      padding: "10px",
+      borderRadius: "10px",
+      boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+      margin: "10px"
+    }}>
+      
+      <img 
+        src={p.image} 
+        alt={p.title} 
+        style={{
+          width:"250px", 
+        
+          height: "150px",
+          objectFit: "cover",
+          borderRadius: "8px"
+        }}
+      />
 
-      {/* 🛒 Add to Cart Button */}
-      <div className="flex justify-center pb-4">
-        <button
-          onClick={() => onAdd(p)}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700"
-        >
-          Add to Cart
-        </button>
-      </div>
+      <h3>{p.title}</h3>
+      <p style={{ color: "gray" }}>{p.category}</p>
+      <p><b>₹{p.price}</b></p>
+
+      <button 
+        onClick={() => onAdd(p)}
+        style={{
+          width: "100%",
+          padding: "8px",
+          background: "#3b82f6",
+          color: "white",
+          border: "none",
+          borderRadius: "6px"
+        }}
+      >
+        Add to Cart
+      </button>
+
     </div>
   );
 }

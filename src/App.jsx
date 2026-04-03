@@ -1,31 +1,50 @@
-// src/App.jsx
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useCart } from "./context/CartContext";
-import { CartProvider } from "./context/CartContext";  // ✅ Import the provider
-import ProductList from "./components/ProductList";     // ✅ Product listing
-import Cart from "./context/Cart";                   // ✅ Cart component
+import { CartProvider } from "./context/CartContext";
+import ProductList from "./components/ProductList";
+import Cart from "./context/Cart";
 
 function Header() {
   const { cart } = useCart();
   const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
   return (
-    <header className="sticky top-0 bg-white/70 backdrop-blur border-b px-4 py-3 flex justify-between items-center z-50">
-      <h1 className="text-xl font-bold">🛍 Mini Store</h1>
-      <span className="font-medium text-gray-700">
-        Cart: {itemCount} items
-      </span>
+    <header style={{
+      display: "flex",
+      justifyContent: "space-between",
+      padding: "15px",
+      background: "white",
+      borderBottom: "1px solid #ddd"
+    }}>
+      <h1>🛍️ Mini Store</h1>
+      <span>Cart: {itemCount} items</span>
     </header>
   );
 }
 
 export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="splash">
+        <h1>🛍️ Mini Store</h1>
+      </div>
+    );
+  }
+
   return (
     <CartProvider>
-      <div className="min-h-screen bg-gray-50">
-        <Header />         {/* 🛒 Shows item count */}
-        <ProductList />    {/* 📦 Lists all products */}
-        <Cart />           {/* 🧾 Shows added items */}
+      <div>
+        <Header />
+        <ProductList />
+        <Cart />
       </div>
     </CartProvider>
   );

@@ -1,20 +1,33 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 // Create the context
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  const [cart, setCart] = useState([]);
+
+  // 🔥 localStorage nundi load
+  const [cart, setCart] = useState(() => {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+  });
+
+  // 🔥 cart change ayina prathi sari save
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
   // ✅ Add item to cart
   const addToCart = (product) => {
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id);
+
       if (existing) {
         return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item
+          item.id === product.id
+            ? { ...item, qty: item.qty + 1 }
+            : item
         );
       }
+
       return [...prev, { ...product, qty: 1 }];
     });
   };
@@ -45,7 +58,7 @@ export function CartProvider({ children }) {
   );
 }
 
-// Hook to use the Cart context anywhere
+// Hook to use cart
 export function useCart() {
   return useContext(CartContext);
 }
